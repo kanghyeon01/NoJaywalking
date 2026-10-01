@@ -1,0 +1,22 @@
+<Publish>
+  <!-- Filled in after the first Publish ("Mod published with Id=...") so NewVersion/Update can find the mod. -->
+  <ModId Value="" />
+  <DisplayName Value="No Jaywalking" />
+  <ShortDescription Value="Forbid crossing the road without a crosswalk at the intersections you pick." />
+  <LongDescription>Open the tool with the No Jaywalking button at the top left (or Ctrl+J), then left-click an intersection or road node to forbid crossing there. Right-click closes the tool; forbidden nodes show a red circle.
+
+At a forbidden node, painted crosswalks still work. Only crossings without a crosswalk are closed, including sidewalks that run straight across a side road. Nodes you don't select keep vanilla behaviour, so alleys stay freely crossable. Pedestrians already on their way finish their current route, so changes show within a few minutes.
+
+Forbidden nodes are saved with your city. Removing the mod is safe: the save still loads and the restrictions are simply dropped.
+
+Made with AI: this mod was vibe-coded with Claude by Anthropic. Claude (Claude Code) wrote all the code; Boing787 directed the work and tested it in-game.
+
+Source code (MIT): https://github.com/kanghyeon01/NoJaywalking</LongDescription>
+  <Thumbnail Value="Properties/Thumbnail.png" />
+  <Tag Value="Code Mod" />
+  <ModVersion Value="1.0.0" />
+  <GameVersion Value="1.6.*" />
+  <!-- Private while testing; change to Public and run the Update command to release. -->
+  <AccessLevel Value="Private" />
+  <ExternalLink Type="github" Url="https://github.com/kanghyeon01/NoJaywalking" />
+</Publish>
