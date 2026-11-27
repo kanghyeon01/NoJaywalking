@@ -13,8 +13,9 @@ using Unity.Jobs;
 namespace NoJaywalking
 {
     /// <summary>
-    /// Takes unmarked road crossings at <see cref="NoJaywalkingNode"/> nodes out of pedestrian pathfinding.
-    /// Only the pathfinding graph is changed; the lanes themselves stay as they are.
+    /// Restricts, in pedestrian pathfinding only, the lanes of <see cref="NoJaywalkingNode"/> nodes that cross car lanes
+    /// but cannot be deleted, such as a sidewalk carried straight across a side road's mouth. Unmarked crossings
+    /// themselves are deleted by <see cref="CrossingRemovalSystem"/>.
     /// </summary>
     public partial class CrossingRestrictionSystem : GameSystemBase
     {

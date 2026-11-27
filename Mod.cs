@@ -2,6 +2,7 @@ using Colossal.IO.AssetDatabase;
 using Colossal.Logging;
 using Game;
 using Game.Modding;
+using Game.Net;
 using Game.Pathfind;
 using Game.SceneFlow;
 
@@ -32,6 +33,10 @@ namespace NoJaywalking
             GameManager.instance.localizationManager.AddSource("ko-KR", new LocaleKO(Setting));
             AssetDatabase.global.LoadSettings(kName, Setting, defaults);
             Setting.RegisterKeyBindings();
+
+            // Unmarked crossings are deleted between lane generation (vanilla or Traffic) and everything that reads lanes.
+            updateSystem.UpdateAt<RestrictedNodeRefreshSystem>(SystemUpdatePhase.Modification1);
+            updateSystem.UpdateBefore<CrossingRemovalSystem, LaneReferencesSystem>(SystemUpdatePhase.Modification4B);
 
             // Must run after the vanilla system that pushes lane edges into the pathfinding graph,
             // so our overrides are queued behind its create/update actions in the same frame.

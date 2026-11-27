@@ -16,28 +16,32 @@ Hovering a road segment picks the nearest end node within 15 m, so plain nodes i
 
 At a forbidden node, pedestrians can no longer cross the road without a crosswalk:
 
-- **Unsafe crossings**: the crossings the game creates at road ends without crosswalk markings (for example after removing a crosswalk with the Crosswalk road upgrade, or at plain mid-block nodes).
-- **Sidewalks carried straight across a side road's mouth**: only the stretch that car lanes run over is closed, so the sidewalks joining it on either side stay connected.
+- **Unsafe crossings** are removed: the crossings the game creates at road ends without crosswalk markings (for example after removing a crosswalk with the Crosswalk road upgrade, or at plain mid-block nodes).
+- **Sidewalks carried straight across a side road's mouth** are closed in route finding: only the stretch that car lanes run over is closed, so the sidewalks joining it on either side stay connected.
 
 **Painted crosswalks keep working.** Nodes you don't select keep vanilla behaviour, so alleys and side streets stay freely crossable.
 
 ## Good to know
 
-- Pedestrians who were already walking when you change a node finish their current route. New routes follow the rule right away, and existing ones are replaced within a few minutes.
+- Forbidding crossing at a node removes its unsafe crossings right away. Pedestrians whose route used one find a new route when they get there. Allowing crossing again brings the crossings back right away.
 - Pedestrians take the cheapest legal route. If crossing at two crosswalks is shorter than climbing a footbridge, they will cross at the crosswalks.
 - If no legal route exists at all, that trip fails, so make sure there is a crosswalk, footbridge or underpass somewhere nearby.
-- Forbidden nodes are saved with your city. Removing the mod is safe: the save still loads (the game logs a "Not serializable type" warning) and the restrictions are simply dropped.
+- Forbidden nodes are saved with your city. Removing the mod is safe: the save still loads (the game logs a "Not serializable type" warning) and the restrictions are simply dropped. Crossings the mod removed stay gone until the road at that node is rebuilt.
 
 ## Compatibility
 
-- Built and tested on game version **1.6.2f1**.
-- Tested together with **Traffic** (krzychu124) and **C2VM Traffic Tool Essentials**.
-- The mod only changes pedestrian pathfinding. It does not touch lanes, road geometry or traffic lights.
+- Tested on game versions **1.6.2f1** and **1.6.4f1**.
+- Tested together with **Traffic** (krzychu124) and **C2VM Traffic Tool Essentials**. It works whether the game's lane system or Traffic generates the lanes.
+- The mod only removes unsafe pedestrian crossings at the nodes you choose and restricts pedestrian route finding there. It does not change road geometry, car lanes or traffic lights.
 - In-game text is available in English and Korean.
 
 ## How it works
 
-At every forbidden node, the mod re-sends that node's pedestrian lanes to the pathfinding graph right after the game does, with a restricted specification. Unsafe crossings get no allowed travel methods. Sidewalk lanes that overlap car lanes get a blockage over the overlapping range. The lane entities themselves are left untouched, so rendering, traffic lights and cars yielding to pedestrians behave as before.
+Right after the game (or Traffic) generates a forbidden node's lanes, the mod deletes its unsafe crossings the same way the game deletes lanes it no longer needs. This happens before sub-lane lists, lane overlaps, traffic lights and the pathfinding graph are built, so nothing refers to the removed crossings. Changing a node in the tool has its lanes rebuilt in the same frame. Pedestrians whose route still includes a removed crossing get a new route when they reach it, as with any removed lane.
+
+Sidewalk lanes carried across a side road's mouth cannot be removed, because they join the sidewalks on either side. For those, the mod re-sends the lane to the pathfinding graph right after the game does, with a blockage over the stretch that car lanes overlap.
+
+After a save loads, the mod rebuilds the lanes of every forbidden node once, so crossings kept in older saves are removed too.
 
 ## Building from source
 

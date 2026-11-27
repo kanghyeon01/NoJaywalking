@@ -127,22 +127,9 @@ namespace NoJaywalking
                 entityManager.RemoveComponent<NoJaywalkingNode>(node);
             }
 
-            // Have LanesModifiedSystem re-send this node's pedestrian lanes to pathfinding: that restores the
-            // vanilla edges, and CrossingRestrictionSystem re-restricts them if the node is still marked.
-            if (entityManager.HasBuffer<Game.Net.SubLane>(node))
-            {
-                DynamicBuffer<Game.Net.SubLane> subLanes = entityManager.GetBuffer<Game.Net.SubLane>(node, true);
-                NativeList<Entity> lanes = new NativeList<Entity>(subLanes.Length, Allocator.Temp);
-                for (int i = 0; i < subLanes.Length; i++)
-                {
-                    if (entityManager.HasComponent<Game.Net.PedestrianLane>(subLanes[i].m_SubLane))
-                    {
-                        lanes.Add(subLanes[i].m_SubLane);
-                    }
-                }
-                entityManager.AddComponent<PathfindUpdated>(lanes.AsArray());
-                lanes.Dispose();
-            }
+            // Rebuild the node's lanes in this frame's modification phases: CrossingRemovalSystem then deletes the
+            // unmarked crossings of a marked node, and a released node gets them back from the lane system.
+            entityManager.AddComponent<Updated>(node);
             Mod.Log.Info($"{(restrict ? "Restricted" : "Released")} node {node.Index}:{node.Version}");
         }
 
