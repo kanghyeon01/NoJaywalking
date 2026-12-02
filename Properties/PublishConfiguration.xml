@@ -35,7 +35,7 @@ Git: [https://github.com/kanghyeon01/NoJaywalking](https://github.com/kanghyeon0
 - 노드의 횡단을 금지하면 이제 횡단보도 없는 횡단로를 바로 지웁니다. 전에는 경로 탐색에서만 막았습니다. 그 횡단로를 지나는 경로로 가던 보행자는 그 자리에 오면 새 경로를 찾습니다.
 - 1.0.0에서 금지한 노드의 횡단로는 도시를 불러올 때 지워집니다.
 - 모드를 빼면, 지워진 횡단로는 그 노드의 도로를 다시 지을 때까지 없는 상태로 남습니다.</ChangeLog>
-  <GameVersion Value="1.6.*" />
+  <GameVersion Value="1.7.*" />
   <!-- Public on the site; NewVersion writes this back too. -->
   <AccessLevel Value="Public" />
   <ForumLink Value="https://forum.paradoxplaza.com/forum/threads/no-jaywalking.1944384/" />
